@@ -113,7 +113,6 @@ class LinkedList {//the list resides here
 }
 
 
-
  class HashMap{
     loadfactor = 0.75;
     capacity;
@@ -136,6 +135,27 @@ class LinkedList {//the list resides here
   } 
   set(key, value){
       let hashCode = this.hash(key);
+      if (hash < 0 || hash >= this.buckets.length) {
+        throw new Error("Trying to access index out of bounds");
+        }
+      if(!this.bukets[hashCode]){
+      this.bukets[hashCode] = new LinkedList;
+      }
+
+       const list = this.bukets[hashCode];
+       const index = list.find(key);
+
+       if(index !== null){
+          list.append(key,value);
+          this.size++;
+          return null;
+       }
+       else{
+        const oldvalue = list.at(index).value;
+        list.at(index).value = value;
+        return oldvalue;
+        
+       }
       
       
 
